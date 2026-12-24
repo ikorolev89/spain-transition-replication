@@ -1,0 +1,26 @@
+# Build products and local settings
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+.env
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.tmp
+*.rds
+output/coverage_rerun/
+
+# Optional publisher downloads and complete employment levels
+*.xls
+eee2015-07_DATOS.zip
+lfs-1999-en-fr.pdf
+eco_outlook-v1994-2-en.pdf
+WPP2024*.xlsx
+output/diagnostics/spanish_employment/employment_1964_2014.csv

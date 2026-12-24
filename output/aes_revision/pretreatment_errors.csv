@@ -1,0 +1,127 @@
+"year","series","panel","value"
+1955,"Common weights","GDP per capita gap (%)",-1.84007473647601
+1956,"Common weights","GDP per capita gap (%)",0.216273997554489
+1957,"Common weights","GDP per capita gap (%)",-1.03886958224492
+1958,"Common weights","GDP per capita gap (%)",-0.909322739096196
+1959,"Common weights","GDP per capita gap (%)",-8.6708238529373
+1960,"Common weights","GDP per capita gap (%)",-6.95829593197006
+1961,"Common weights","GDP per capita gap (%)",-2.5680129637832
+1962,"Common weights","GDP per capita gap (%)",1.25184688010586
+1963,"Common weights","GDP per capita gap (%)",4.49791418854519
+1964,"Common weights","GDP per capita gap (%)",3.07484183624314
+1965,"Common weights","GDP per capita gap (%)",5.33401221287945
+1966,"Common weights","GDP per capita gap (%)",5.91509621306437
+1967,"Common weights","GDP per capita gap (%)",2.31222057129329
+1968,"Common weights","GDP per capita gap (%)",1.11856514090631
+1969,"Common weights","GDP per capita gap (%)",2.17133138334983
+1970,"Common weights","GDP per capita gap (%)",-2.64368596471787
+1971,"Common weights","GDP per capita gap (%)",-2.35343389265516
+1972,"Common weights","GDP per capita gap (%)",-0.0453053708014744
+1973,"Common weights","GDP per capita gap (%)",0.340192186645866
+1974,"Common weights","GDP per capita gap (%)",2.36269005487617
+1975,"Common weights","GDP per capita gap (%)",2.55997692624065
+1955,"Separate weights","GDP per capita gap (%)",-0.223650053723142
+1956,"Separate weights","GDP per capita gap (%)",2.61688552339474
+1957,"Separate weights","GDP per capita gap (%)",2.27198749094767
+1958,"Separate weights","GDP per capita gap (%)",1.3443013547713
+1959,"Separate weights","GDP per capita gap (%)",-7.16393545854123
+1960,"Separate weights","GDP per capita gap (%)",-5.94833004225608
+1961,"Separate weights","GDP per capita gap (%)",-0.901700833151949
+1962,"Separate weights","GDP per capita gap (%)",2.62828957039481
+1963,"Separate weights","GDP per capita gap (%)",4.45539194818778
+1964,"Separate weights","GDP per capita gap (%)",0.602063437842184
+1965,"Separate weights","GDP per capita gap (%)",1.81772179202933
+1966,"Separate weights","GDP per capita gap (%)",0.708573778937083
+1967,"Separate weights","GDP per capita gap (%)",-0.350215277425341
+1968,"Separate weights","GDP per capita gap (%)",0.496834838856315
+1969,"Separate weights","GDP per capita gap (%)",0.971886370656183
+1970,"Separate weights","GDP per capita gap (%)",-2.60779161678732
+1971,"Separate weights","GDP per capita gap (%)",-4.23351590226759
+1972,"Separate weights","GDP per capita gap (%)",-3.25214943788425
+1973,"Separate weights","GDP per capita gap (%)",-2.84027764347372
+1974,"Separate weights","GDP per capita gap (%)",1.09111598531843
+1975,"Separate weights","GDP per capita gap (%)",0.0333717649426599
+1955,"Common weights","GDP per worker gap (%)",-1.92473538611371
+1956,"Common weights","GDP per worker gap (%)",-0.0663175623007363
+1957,"Common weights","GDP per worker gap (%)",-1.36185876430664
+1958,"Common weights","GDP per worker gap (%)",-2.60502071817873
+1959,"Common weights","GDP per worker gap (%)",-9.08322978598182
+1960,"Common weights","GDP per worker gap (%)",-5.33121469174773
+1961,"Common weights","GDP per worker gap (%)",-1.76917749779198
+1962,"Common weights","GDP per worker gap (%)",1.52491930645841
+1963,"Common weights","GDP per worker gap (%)",4.19317501756914
+1964,"Common weights","GDP per worker gap (%)",3.20637578567284
+1965,"Common weights","GDP per worker gap (%)",4.87717865016621
+1966,"Common weights","GDP per worker gap (%)",5.37519527234723
+1967,"Common weights","GDP per worker gap (%)",2.72643038214099
+1968,"Common weights","GDP per worker gap (%)",1.34180700210368
+1969,"Common weights","GDP per worker gap (%)",2.4895489332363
+1970,"Common weights","GDP per worker gap (%)",-2.4201102191015
+1971,"Common weights","GDP per worker gap (%)",-2.41875009304286
+1972,"Common weights","GDP per worker gap (%)",-0.827606560747595
+1973,"Common weights","GDP per worker gap (%)",-1.16699187197055
+1974,"Common weights","GDP per worker gap (%)",1.26462911267929
+1975,"Common weights","GDP per worker gap (%)",3.23640481552272
+1955,"Separate weights","GDP per worker gap (%)",0.0700629403717244
+1956,"Separate weights","GDP per worker gap (%)",1.6658726787757
+1957,"Separate weights","GDP per worker gap (%)",0.114361124511785
+1958,"Separate weights","GDP per worker gap (%)",-1.14521602333313
+1959,"Separate weights","GDP per worker gap (%)",-8.09195891209869
+1960,"Separate weights","GDP per worker gap (%)",-4.71971916632429
+1961,"Separate weights","GDP per worker gap (%)",-1.48319294705743
+1962,"Separate weights","GDP per worker gap (%)",1.93013033138329
+1963,"Separate weights","GDP per worker gap (%)",4.67809483724569
+1964,"Separate weights","GDP per worker gap (%)",2.2445058141636
+1965,"Separate weights","GDP per worker gap (%)",4.43366942543394
+1966,"Separate weights","GDP per worker gap (%)",4.93954278193191
+1967,"Separate weights","GDP per worker gap (%)",1.70049597779007
+1968,"Separate weights","GDP per worker gap (%)",-0.599650861630844
+1969,"Separate weights","GDP per worker gap (%)",-0.269599567742115
+1970,"Separate weights","GDP per worker gap (%)",-4.49126830919338
+1971,"Separate weights","GDP per worker gap (%)",-4.97956789443813
+1972,"Separate weights","GDP per worker gap (%)",-4.34462383532101
+1973,"Separate weights","GDP per worker gap (%)",-4.59811091805181
+1974,"Separate weights","GDP per worker gap (%)",-0.963757456184729
+1975,"Separate weights","GDP per worker gap (%)",-0.417100557888296
+1955,"Common weights","Employment-to-population gap (percentage points)",0.0354218420547892
+1956,"Common weights","Employment-to-population gap (percentage points)",0.116542957987786
+1957,"Common weights","Employment-to-population gap (percentage points)",0.135691445092317
+1958,"Common weights","Employment-to-population gap (percentage points)",0.718500819985407
+1959,"Common weights","Employment-to-population gap (percentage points)",0.185693357021327
+1960,"Common weights","Employment-to-population gap (percentage points)",-0.704910085035876
+1961,"Common weights","Employment-to-population gap (percentage points)",-0.333183799085457
+1962,"Common weights","Employment-to-population gap (percentage points)",-0.10938775875956
+1963,"Common weights","Employment-to-population gap (percentage points)",0.118039738177289
+1964,"Common weights","Employment-to-population gap (percentage points)",-0.0514163233887865
+1965,"Common weights","Employment-to-population gap (percentage points)",0.174189598368768
+1966,"Common weights","Employment-to-population gap (percentage points)",0.204345760644592
+1967,"Common weights","Employment-to-population gap (percentage points)",-0.16139836054691
+1968,"Common weights","Employment-to-population gap (percentage points)",-0.087603777879236
+1969,"Common weights","Employment-to-population gap (percentage points)",-0.12352812046767
+1970,"Common weights","Employment-to-population gap (percentage points)",-0.091163633484842
+1971,"Common weights","Employment-to-population gap (percentage points)",0.0265008051024973
+1972,"Common weights","Employment-to-population gap (percentage points)",0.310482919196176
+1973,"Common weights","Employment-to-population gap (percentage points)",0.60482112856074
+1974,"Common weights","Employment-to-population gap (percentage points)",0.429882293687922
+1975,"Common weights","Employment-to-population gap (percentage points)",-0.256868565557195
+1955,"Separate weights","Employment-to-population gap (percentage points)",-0.230054337605901
+1956,"Separate weights","Employment-to-population gap (percentage points)",-0.111439883765113
+1957,"Separate weights","Employment-to-population gap (percentage points)",0.0381528566870681
+1958,"Separate weights","Employment-to-population gap (percentage points)",0.724880156143964
+1959,"Separate weights","Employment-to-population gap (percentage points)",0.169251074096838
+1960,"Separate weights","Employment-to-population gap (percentage points)",-0.56584903531573
+1961,"Separate weights","Employment-to-population gap (percentage points)",-0.167200207596235
+1962,"Separate weights","Employment-to-population gap (percentage points)",0.0265907482809857
+1963,"Separate weights","Employment-to-population gap (percentage points)",0.13452700832301
+1964,"Separate weights","Employment-to-population gap (percentage points)",0.025195194256028
+1965,"Separate weights","Employment-to-population gap (percentage points)",0.00544018184804318
+1966,"Separate weights","Employment-to-population gap (percentage points)",-0.00415773789416707
+1967,"Separate weights","Employment-to-population gap (percentage points)",0.0551751616307217
+1968,"Separate weights","Employment-to-population gap (percentage points)",0.0569683273976995
+1969,"Separate weights","Employment-to-population gap (percentage points)",-0.0693701405989788
+1970,"Separate weights","Employment-to-population gap (percentage points)",-0.0734766643376572
+1971,"Separate weights","Employment-to-population gap (percentage points)",-0.319242661742875
+1972,"Separate weights","Employment-to-population gap (percentage points)",-0.438844492844787
+1973,"Separate weights","Employment-to-population gap (percentage points)",-0.317638497623451
+1974,"Separate weights","Employment-to-population gap (percentage points)",-0.70259982185179
+1975,"Separate weights","Employment-to-population gap (percentage points)",-1.81530692054824

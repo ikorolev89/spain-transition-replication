@@ -1,0 +1,483 @@
+\documentclass[12pt]{article}
+
+\usepackage[pdftex]{graphicx}
+\graphicspath{{../output/aes_revision/}}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+% For 12 pt type, the standard one-and-a-half spacing is 18 pt.
+% Keep this spacing in floats, footnotes, references, and appendices.
+\linespread{1.241}
+\let\footnotesize\normalsize
+\usepackage{indentfirst}
+\widowpenalty=10000
+\clubpenalty=10000
+\usepackage{natbib}
+\usepackage{float,placeins}
+\usepackage{array,booktabs}
+\usepackage{geometry}
+\usepackage{pdflscape}
+% Allow at most 32 lines of text on a portrait page.
+\geometry{letterpaper,hmargin=1.25in,textheight=568pt,vcentering,footskip=22pt}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[pdftex,colorlinks=true,unicode,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  citecolor=blue!80!black,
+  linkcolor=red!80!black,
+  urlcolor=blue!80!black
+}
+
+\bibliographystyle{econ}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+% Set \showagefigurefalse to omit the optional plot and its cross-reference.
+\newif\ifshowagefigure
+\showagefiguretrue
+
+% The two widest tables use the long edge of a letter page.
+\newenvironment{widetable}{%
+  \newgeometry{margin=1.25in}%
+  \begin{landscape}
+  \setlength{\textwidth}{\linewidth}%
+  \begin{table}[p]\centering
+  \setlength{\abovecaptionskip}{0pt}%
+  \setlength{\belowcaptionskip}{4pt}%
+  \setlength{\aboverulesep}{1pt}%
+  \setlength{\belowrulesep}{1pt}%
+  \setlength{\tabcolsep}{2pt}%
+}{%
+  \end{table}
+  \end{landscape}
+  \restoregeometry
+}
+
+% Keep the title, abstract, and three notes on the first page.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begingroup
+  \centering
+  {\LARGE\@title\par}
+  \bigskip
+  {\large\@author\par}
+  \medskip
+  {\large\@date\par}
+  \endgroup
+  \bigskip
+}
+\makeatother
+
+\renewenvironment{abstract}
+  {{\centering\bfseries\abstractname\par}\smallskip
+   \leftskip=5mm\rightskip=5mm}
+  {\par\medskip}
+
+\newcommand{\keywords}[1]{\textbf{Keywords:} #1}
+\newcommand{\jelcodes}[1]{\textbf{JEL Codes:} #1}
+
+\begin{document}
+
+\hypersetup{pdftitle={Decomposing the GDP per Capita Gap During Spain's Democratic Transition},pdfauthor={Cristino Abril De Maya and Ivan Korolev}}
+
+\title{Decomposing the GDP per Capita Gap During\\ Spain's Democratic Transition\thanks{\raggedright We thank Chris Hanes, Susan Wolcott, Frank Wolak, the editor, and an anonymous referee for their comments. We are grateful to Eli Ben-Michael for his help with the R package \texttt{augsynth} in an earlier version of this paper. All remaining errors are ours.}}
+\author{Cristino Abril De Maya\thanks{\raggedright Department of Economics, Binghamton University, 4400~Vestal Parkway East, PO Box 6000, Binghamton, NY 13902-6000, USA.\newline E-mail: \mbox{\href{mailto:cabrildemaya@binghamton.edu}{cabrildemaya@binghamton.edu}}}%
+  \hspace{0.65em}and Ivan Korolev\thanks{\raggedright Corresponding author. Department of Economics, Binghamton University, 4400~Vestal Parkway East, PO Box 6000, Binghamton, NY 13902-6000, USA.\newline E-mail: \mbox{\href{mailto:ikorolev@binghamton.edu}{ikorolev@binghamton.edu}}\newline Website: \url{https://sites.google.com/view/ivan-korolev/home}}}\date{\today}
+
+\newgeometry{margin=1.25in,footskip=22pt}
+\maketitle
+
+\begin{abstract}
+Comparisons of GDP per capita alone can conceal offsetting differences in the employment-to-population ratio and output per worker. We use the multi-outcome synthetic control method to construct a single synthetic Spain for all three outcomes after Franco's death in 1975. In 1976--1985, Spain's employment-to-population ratio was 14.6\% below its synthetic counterpart. Our approximate 95\% prediction interval puts the shortfall between 5.5\% and 19.9\%. We estimate that GDP per worker was 7.5\% above and GDP per capita 8.1\% below their respective synthetic counterparts. Both prediction intervals include zero. In our baseline specification, Spain's smaller working-age population share accounts for one-seventh of the average log gap in the employment-to-population ratio but almost none of its widening since~1975.
+\end{abstract}
+
+\keywords{synthetic control method, employment-to-population ratio, GDP per worker, democratic transition}
+
+\jelcodes{C23, C54, N14, J21}
+
+\restoregeometry
+
+\section{Introduction}\label{introduction}
+
+Empirical studies of major political and economic transitions often focus on a single aggregate outcome, such as GDP per capita. Yet similar paths of GDP per capita can mask offsetting movements in output per worker and the employment-to-population ratio. We ask how much each component contributed to the GDP per capita gap between Spain and its synthetic control after Francisco Franco's death in 1975. We estimate a substantial shortfall in Spain's employment-to-population ratio during the democratic transition that followed. The estimated GDP per worker gap is positive and the estimated GDP per capita gap is negative, but both prediction intervals include zero.
+
+To decompose the GDP per capita gap, we use the multiple-outcome synthetic control method (SCM) of \citet{sbmf_2025}. Our starting point is the accounting identity
+\[
+\log(Y/P) = \log(Y/L) + \log(L/P),
+\]
+where $Y$ is real GDP, $L$ is the number of persons engaged, and $P$ is total population. By \emph{employment gap} or \emph{employment shortfall} we mean the gap in the employment-to-population ratio, $L/P$. We jointly match the logs of the three outcomes over 1955--1975. Using the resulting common weights and the donors' observed outcomes, we predict how Spain's outcomes would have evolved had its pre-1976 relationship with these countries continued. We interpret the estimated gaps as departures from these predictions during Spain’s transition to democracy. Political reforms, delayed adjustment to the oil shocks, slower convergence, and anticipation of European Communities (EC) membership could all have contributed to these departures.
+
+With common weights, the gap in log GDP per capita equals the sum of the two component gaps. Separate weights fit all three outcomes more closely over 1955--1975, but the resulting gaps need not add up. When we reestimate both models through 1970 and predict 1971--1975, common weights yield smaller out-of-sample root mean squared errors for all three outcomes in our baseline donor pool.
+
+Over 1976--1985 the geometric mean of Spain's employment-to-population ratio was 14.6\% below its synthetic counterpart. In levels, this shortfall corresponds to 5.7 fewer employed people per 100 residents on average. Holding synthetic Spain fixed, we obtain shortfalls of 11.4\% and 12.4\% when we use Spain's post-1975 employment growth rates from the two survey series in \citet{delafuente_2015} (Section~\ref{sec:gaps}).
+
+The baseline GDP per worker estimate ($+7.5\%$) partly offsets the employment shortfall, leaving an estimated GDP per capita gap of $-8.1\%$. Of the three approximate 95\% prediction intervals, only the one for the employment-to-population ratio excludes zero. In Spain's first decade of EC membership, 1986--1995, the estimated employment shortfall is similar in size, although its interval includes zero.
+
+How much of the employment shortfall reflects age composition? Spain's share of residents aged 15--64 was 1.4 percentage points below its synthetic counterpart both in 1975 and on average in 1976--1985. The employment shortfall widened from 0.4 to 5.7 percentage points. Both in our baseline and when we match age composition directly, fewer persons engaged per working-age resident account for at least nine-tenths of the widening of the log employment gap. The OECD data suggest that higher unemployment and lower labor force participation contributed in roughly equal measure to the widening gap in employment per working-age resident.
+
+Several papers study political transitions in Spain and Portugal. \citet{mmss_2021} apply the SCM to Spanish provincial GDP per capita and report modest positive estimates for democratization, although the estimated gains appear to be temporary in most provinces. \citet{amp_2026} apply the SCM to Portugal's Carnation Revolution and report a persistent GDP per capita shortfall relative to synthetic Portugal following the revolution and ensuing instability. \citet{persv_2011} and \citet{crt_2023} analyze related aspects of Spain's economic development, including trade integration and institutional reforms.
+
+\citet{gvb_2016}, \citet{gm_2016}, \citet{cpps_2025}, and \citet{amp_2026} apply the SCM to multiple outcomes using separate donor weights for each outcome. In our application, for example, matching each outcome separately assigns France no weight for GDP per capita but about half the weight for each of its two components (Table~\ref{tab:weights}). Following \citet{sbmf_2025}, we use common donor weights to construct a single synthetic Spain that satisfies the accounting identity in every year. Our approach also differs from that of \citet{pinotti_2015}, who first applies the single-outcome SCM to GDP and then uses growth accounting to decompose the estimated GDP gap. In our application, the accounting identity enters the construction of the synthetic control itself.
+
+\section{Background}\label{background}
+
+Spain's transition to democracy began with Francisco Franco's death on November 20, 1975, after nearly four decades of authoritarian rule. The Second Republic had replaced the monarchy in 1931 \citep[p.~264]{harrison_1980}. In July 1936, Franco and other military leaders launched an uprising against the Republican government \citep[p.~105]{jackson_1976}. The ensuing civil war ended in 1939 with Franco's victory.
+
+Political repression, economic autarky, and diplomatic isolation characterized Franco's early years in power \citetext{\citealp[pp.~105--106]{jackson_1976} and \citealp[p.~1263]{crt_2023}}. As Spain opened its economy, it joined the IMF and the World Bank in 1958, the Organisation for European Economic Co-operation (OEEC) in 1959, and the OECD in 1961.\footnote{See the \href{https://documents1.worldbank.org/curated/en/409341590073382092/pdf/Announcement-of-Spain-Joins-Fund-and-Bank-on-September-15-1958.pdf}{joint announcement by the IMF and the World Bank}, the \href{https://www.exteriores.gob.es/RepresentacionesPermanentes/ocde/es/Organismo/Paginas/Espa\%C3\%B1a-y-la-OCDE-.aspx}{Spanish government's account of OEEC membership}, and the \href{https://www.oecd.org/en/about/legal.html}{OECD's membership dates}.} The 1959 Stabilization Plan unified exchange rates, introduced limited convertibility of the peseta, and eased restrictions on imports and foreign investment \citetext{\citealp[pp.~109--110]{jackson_1976} and \citealp[p.~1264]{crt_2023}}. Using 1955 as a start date allows us to assess the fit through the reforms and the ensuing expansion.
+
+Following Franco's death, King Juan Carlos~I appointed Adolfo Suárez prime minister in July 1976. Spain legalized political parties, held democratic elections in 1977, and adopted a new constitution in 1978 \citep{bregolat_1999}. The transition included these political reforms, the stabilization measures agreed upon in the 1977 Moncloa Pacts, and the changes in labor relations from 1976 through the 1980 Workers' Statute \citep{encarnacion_2001,bregolat_1999,cardenas_2023}. Inflation subsequently fell, while the unemployment rate rose to 22\% in 1985 \citep[p.~39]{oecd_1986}.
+
+We begin our comparison in 1976, the first full calendar year after Franco's death. Spain applied to join the EC in 1977 and became a member on January~1, 1986.\footnote{See the \href{https://exteriores.gob.es/en/PoliticaExterior/Paginas/EspanaUE.aspx}{Spanish government's account of accession}.} We measure the gaps before accession (1976--1985) and examine their persistence during the first decade of membership (1986--1995). Even if households and firms could not predict exactly when Spain's transition to democracy would begin, they may have anticipated political reforms before Franco's death. They may also have adjusted their behavior in anticipation of EC membership before Spain formally joined. The \citet[Box~I.3]{bde_2001} reports that over 1975--1985 Spain's employment-to-population ratio fell more sharply and its output per worker grew more rapidly than in the rest of the European Union. We use the donors' observed outcomes from 1976 onward to predict how Spain's outcomes would have evolved had its pre-1976 relationship with the donor countries continued.
+
+Two findings support this projection over short horizons. Only France, Japan, and Italy receive positive common weights whether we fit through 1970 or 1975. The holdout fit through 1970 predicts Spain's employment-to-population ratio to within half a percentage point in both 1974 and 1975 (Section~\ref{sec:pre}).
+
+However, Spain and its donors may have responded differently to common shocks. The \citet[Introduction]{oecd_1976} reports that the 1974--1975 recession reached Spain relatively late. Spain was growing rapidly at the time of the first oil shock, and its government initially sought to maintain employment. Thus, a close match in 1974 and 1975 is consistent with a later divergence due to delayed adjustment.
+
+Slower convergence toward the income levels of richer European economies could also have affected Spain's relative performance even without political change \citep{persv_2011,bde_2001}. We therefore consider slower convergence, delayed adjustment to the oil shocks, and anticipation of EC membership as alternative explanations for the gaps. These influences may overlap with the transition itself. For example, the reforms may have affected how Spain adjusted to the oil shocks.
+
+\section{Data and Methods}\label{data_methods}
+
+\subsection{Outcomes and donor countries}
+
+We use annual data from Penn World Table (PWT) 11.0 \citep{fit_2015}. Let $Y$ denote real GDP at constant national prices (\texttt{rgdpna}), $L$ the number of persons engaged (\texttt{emp}), and $P$ total population (\texttt{pop}). Our outcomes are $y_{pc}=\log(Y/P)$, $y_{pw}=\log(Y/L)$, and $y_e=\log(L/P)$. Thus $y_{pc}=y_{pw}+y_e$. We use the population share aged 15--64 from the \citet{unwpp_2024} to examine how demographics enter $L/P$.
+
+The \citet[Table~20, note~1]{oecd_1986} reports a change in the classification and coverage of Spanish civilian employment in 1976. Its figures refer to the fourth quarter. The PWT reports the same source for annual Spanish employment throughout 1955--2000, which leaves open the possibility of a break within that source. In Section~\ref{sec:gaps} we compare PWT employment growth with growth in the historical series that \citet{delafuente_2015} constructed by linking successive versions of Spain's labor force survey.
+
+Our baseline donor pool consists of the 23 OECD countries that \citet{amp_2026} use to study Portugal's transition to democracy during the same period. All 23 have complete data for the three outcomes over 1955--2000. We exclude Greece and Portugal because both countries experienced political transitions in 1974. Appendix~\ref{app:design} lists the donors, examines their influence, and considers a broader regional pool. We estimate the donor weights over 1955--1975 and hold them fixed when predicting Spain's counterfactual outcomes from 1976 through 2000. We report average gaps for the decade preceding Spain's accession to the EC (1976--1985) and its first decade of membership (1986--1995).
+
+\subsection{A common synthetic economy}\label{sec:scm}
+
+Write $\bar y_{jk}$ for the pre-1976 mean of outcome $k$ in country $j$, with $j=1$ denoting Spain. For each outcome, subtract the country's own pre-period mean to obtain $\dot y_{jkt}=y_{jkt}-\bar y_{jk}$. With $J=23$ donors and $T_0=21$ years, let $s_k$ be the sample standard deviation of the $JT_0$ demeaned donor observations, using divisor $JT_0-1$. For any donor weights $w$, write $d_{kt}(w)=\dot y_{1kt}-\sum_{j=2}^{J+1} w_j\dot y_{jkt}$.
+
+We estimate the weights by solving
+\begin{equation}\label{eq:multi_scm}
+ \min_{w_j\geq 0,\ \sum_j w_j=1}
+ \ \frac{1}{3T_0}\sum_{t=1955}^{1975}\sum_{k\in\{pc,pw,e\}}
+       \frac{d_{kt}(w)^2}{s_k^2}.
+\end{equation}
+We give equal weight to errors of one donor standard deviation because we want to match GDP per capita and each component relative to its variation in the donor data. Without standardization, an error of this size would cost much less for the employment-to-population ratio than for either GDP measure.
+
+Since $d_{pc,t}=d_{pw,t}+d_{e,t}$, each year's contribution, apart from a common factor, equals
+\begin{equation}\label{eq:loss}
+ \frac{d_{pw,t}^{\,2}}{s_{pw}^{\,2}}+
+ \frac{d_{e,t}^{\,2}}{s_{e}^{\,2}}+
+ \frac{(d_{pw,t}+d_{e,t})^2}{s_{pc}^{\,2}}.
+\end{equation}
+In the baseline, $s_{pc}=0.23138$, $s_{pw}=0.23271$, and $s_e=0.03824$. Expanding equation~\eqref{eq:loss} using the unrounded scales gives, to two decimal places,
+\[
+ 37.15\,d_{pw,t}^2+702.53\,d_{e,t}^2+37.36\,d_{pw,t}d_{e,t}.
+\]
+If we match only the two components, a given log error in the employment-to-population ratio costs 37 times as much as the same error in output per worker, holding the other error at zero. Adding GDP per capita reduces this ratio to 18.9 and penalizes errors of the same sign more heavily. It changes the weighting without adding a third independent outcome. Table~\ref{tab:checks} compares all three pairwise fits.
+
+For any year $t$, the synthetic log level is $\widehat y_{1kt}=\bar y_{1k}+\sum_j\widehat w_j(y_{jkt}-\bar y_{jk})$. We exponentiate it to obtain, for example, synthetic Spain's employment-to-population ratio in levels. With common weights, the actual-minus-synthetic log gaps $g_{kt}=y_{1kt}-\widehat y_{1kt}$ satisfy $g_{pc,t}=g_{pw,t}+g_{e,t}$ every year. For a window $W$ of ten years, we report $100[\exp(\bar g_{kW})-1]$, where $\bar g_{kW}=|W|^{-1}\sum_{t\in W}g_{kt}$. This is the percentage gap between geometric means. The accounting components add in logs and multiply in relative levels. We use geometric means because they preserve this multiplicative relationship over the entire period, whereas simple averages of the annual percentage gaps generally do not. The single-outcome benchmark estimates equation~\eqref{eq:multi_scm} separately for each $k$, using the same donors, years, and intercept adjustment.
+
+\subsection{Uncertainty about the gaps}\label{sec:inference}
+
+To quantify uncertainty about each gap, we adapt the prediction intervals of \citet{cft_2021,cfpt_staggered} using the \texttt{scpi} package \citep{cfpt_2025}. We account for two sources of uncertainty. The first arises from estimating the common donor weights and intercepts using pre-transition data. The second arises because, even if we knew these parameters, the synthetic control would generally predict Spain's counterfactual outcomes with error.
+
+With common weights, the prediction error for log GDP per capita equals the sum of the errors for its two components. We construct bounds for this sum directly, allowing for covariance between the components and serial dependence up to two years in the covariance estimate. For each decade, we bound the average log gap directly, allowing for arbitrary dependence across years in the remaining prediction errors. Appendix~\ref{app:scpi} gives the assumptions and implementation details.
+
+We target 95\% marginal coverage conditional on the donor paths. Coverage is approximate given the short training period. We also construct country-level conformal intervals for the pooled decade gaps \citep{lx_2026}, which require comparable untreated prediction errors across countries (Appendix~\ref{app:conformal}). Each interval concerns one outcome and period. We do not claim simultaneous coverage or test for changes across decades.
+
+\section{Results}\label{results}
+
+\subsection{Pre-treatment fit}\label{sec:pre}
+
+France, Japan, and Italy receive 45.0\%, 29.4\%, and 25.6\% of the common weight when we fit through 1970. Extending the fit through 1975 gives them 49.6\%, 29.8\%, and 20.5\%, respectively (Table~\ref{tab:weights}).
+
+\begin{table}[!htb]
+\centering
+\caption{Donor weights in the pooled and single-outcome fits (\%)}\label{tab:weights}
+\input{../output/aes_revision/donor_weights.tex}
+\par\smallskip\begin{minipage}{0.84\textwidth}
+Each column uses observations from 1955--1975. Dashes denote zero weight to numerical precision (weight below $10^{-6}$). Percentages may differ from 100 in total because of rounding.
+\end{minipage}
+\end{table}
+
+Separate weights yield smaller in-sample root mean squared errors (RMSEs) for all three outcomes in 1955--1975 (Table~\ref{tab:main}). When we reestimate the means, scales, and weights through 1970, common weights yield smaller out-of-sample RMSEs for all three in 1971--1975. For $L/P$, the out-of-sample RMSE falls from 2.29 to 0.95 log points.
+
+\begin{table}[!htb]
+\caption{Pre-treatment fit and gaps between geometric means for Spain}\label{tab:main}
+\centering\setlength{\tabcolsep}{4pt}
+\input{../output/aes_revision/main_table.tex}
+\par\smallskip\begin{minipage}{\textwidth}
+In-sample RMSEs measure fit over 1955--1975. Out-of-sample RMSEs measure predictive accuracy over 1971--1975 after fitting through 1970. Both panels use 23 donors. Brackets give approximate 95\% marginal prediction intervals from \texttt{scpi} (Appendix~\ref{app:scpi}). \(L/P\) denotes the employment-to-population ratio.
+\end{minipage}
+\end{table}
+
+The 1955--1975 pooled fit for both GDP measures is weakest around the Stabilization Plan (Figure~\ref{fig:gaps}). In 1959 GDP per capita and GDP per worker fell 8.8\% and 9.3\% below their fitted values. The errors reversed sign during the subsequent expansion.
+
+With weights estimated through 1970, separate fits predict both GDP measures more closely in 1974 and 1975 (Figure~\ref{fig:pre}). In 1975 the gaps in GDP per capita and GDP per worker were $+2.56\%$ and $+3.24\%$ with common weights and $+0.03\%$ and $-0.42\%$ with separate weights.
+
+Common weights predict the employment-to-population ratio more closely in both years. The gaps in 1974 and 1975 were $+0.43$ and $-0.26$ percentage points ($+1.08\%$ and $-0.66\%$), compared with $-0.70$ and $-1.82$ percentage points with separate weights. When we reestimate the common weights through 1974, the 1975 shortfall rises from 0.26 to 0.57 percentage points (Appendix~\ref{app:pools}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.91\textwidth]{../output/aes_revision/pretreatment_errors.pdf}
+\caption{Fitted gaps in 1955--1970 and held-out gaps in 1971--1975}\label{fig:pre}
+\begin{minipage}{\textwidth}
+Each model uses weights and intercepts estimated over 1955--1970. Shading marks the five years held out together and predicted using observed donor paths. The dashed line marks 1976, the first full post-Franco year. GDP gaps are percentages relative to the corresponding synthetic series. Employment gaps are actual minus synthetic in percentage points of total population.
+\end{minipage}
+\end{figure}
+
+Common weights yield smaller out-of-sample RMSEs in 11 of 12 comparisons (Table~\ref{tab:holdout}). With a 1955 start, expanding the pool to 35 donors lowers all three pooled RMSEs. Five held-out years offer limited guidance about performance over a decade. We retain the OECD pool that \citet{amp_2026} chose independently for Portugal.
+
+\subsection{The two decades around EC accession}\label{sec:gaps}
+
+Figure~\ref{fig:paths} compares Spain with both synthetic controls.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../output/aes_revision/annual_levels.pdf}
+\caption{Observed and synthetic outcome paths for Spain, 1955--2000}\label{fig:paths}
+\begin{minipage}{\textwidth}
+The pooled fit uses common donor weights for all three outcomes. The benchmark estimates separate weights for each outcome. Both use 1955--1975 for training. The dashed line marks the first full post-Franco year (1976) and the dotted line marks EC accession (1986).
+\end{minipage}
+\end{figure}
+
+With common weights the employment shortfall widened from 1.4 percentage points in 1976 to 6.0 in 1980 and 8.6 in 1985 (Figure~\ref{fig:gaps}). In 1985, 30.64\% of Spain's population was employed, compared with 39.25\% under common weights and 39.53\% under separate weights. The baseline prediction interval includes zero in 1976 and ranges from $-11.7$ to $-3.6$ percentage points in 1985. The shortfall narrowed to 5.3 percentage points in 1995 and 0.1 in 2000.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../output/aes_revision/annual_gaps.pdf}
+\caption{Annual gaps and prediction intervals with common and separate weights}\label{fig:gaps}
+\begin{minipage}{\textwidth}
+Shading gives the nominal 95\% pointwise prediction interval for each annual gap from 1976 onward (Appendix~\ref{app:inference}). GDP gaps are percentages relative to the corresponding synthetic series. The employment gap is Spain's employment-to-population ratio minus its synthetic counterpart in percentage points (pp). The dashed line marks the first full post-Franco year (1976) and the dotted line marks EC accession (1986).
+\end{minipage}
+\end{figure}
+
+
+
+In 1976--1985 the estimated employment gap is $-14.6\%$. The \texttt{scpi} and country-level conformal intervals are $[-19.9,-5.5]\%$ and $[-23.9,-4.2]\%$, respectively (Table~\ref{tab:conformal}). The GDP per worker gap ($+7.5\%$) partly offsets the shortfall, leaving a GDP per capita gap of $-8.1\%$. In log points (100 times the log gap), $-8.49=7.27-15.76$. Both methods exclude zero only for employment. The intervals quantify prediction uncertainty but cannot tell us how much of the shortfall was due to democratization (Section~\ref{background}).
+
+In 1975 employment fell by 1.4--1.6\% in the PWT and both survey series in \citet{delafuente_2015}. In 1976--1979 annual PWT employment growth was 0.8--1.5 percentage points lower than in either survey. A permanent proportional shift in measured employment in 1976 could explain that year's growth difference but cannot explain those in 1977--1979.
+
+Applying survey growth rates for ages 16 and over to Spain's 1975 PWT employment, holding population and synthetic Spain fixed, reduces the shortfall to 11.4\%. The mean log gap and all four interval endpoints rise by 3.70 log points. The \texttt{scpi} interval becomes $[-16.9,-1.9]\%$ and the conformal interval $[-21.0,-0.6]\%$.\footnote{Both intervals hold the counterfactual bounds fixed and condition on the choice of series. A counterfactual path 1.95 log points below our projection would bring the \texttt{scpi} upper endpoint to zero. This is about twice the out-of-sample RMSE for the fit through 1970, down from six times (5.65 log points) in the baseline (Appendix~\ref{app:scpi}).}
+
+Including ages 14 and 15 gives a shortfall of 12.4\%. We also obtain 12.4\% if we attribute the entire 1975--1976 widening to measurement and add 2.56 log points to each gap from 1976 on. Differences in coverage prevent us from isolating the role of the classification change.
+
+With weights fitted through 1975, the GDP per worker gap was already $+3.46$ log points that year. From 1975 to the 1976--1985 mean, the gaps changed by $-11.00$ log points for GDP per capita, $+3.81$ for GDP per worker, and $-14.81$ for employment (Table~\ref{tab:age_fit}).
+
+In 1986--1995 the baseline employment shortfall is 14.1\% (5.6 percentage points, down from 5.7). The \texttt{scpi} and conformal intervals, $[-20.4,0.7]\%$ and $[-28.4,3.1]\%$, both include zero (Table~\ref{tab:conformal}). The \texttt{scpi} interval excludes zero with separate weights, a 1960 start, 35 donors, or the addition of Portugal. It includes zero when we add Greece (Tables~\ref{tab:main} and~\ref{tab:checks}). With 35 donors the conformal interval includes zero. When we match age composition directly, both intervals exclude zero (Appendices~\ref{app:pools} and~\ref{app:conformal}).
+
+With separate weights, the mean log GDP per capita gap exceeds the sum of its components by 1.55 and 4.04 log points in the two decades, respectively.
+
+Across the eight specifications in Table~\ref{tab:checks}, first-decade estimates span 2.9 percentage points for $Y/P$, 2.6 for $Y/L$, and 0.9 for $L/P$. Each range more than doubles in the second decade. All three first-decade estimates vary more when we omit individual donors or match age composition directly. The employment gap spans 2.4 percentage points across the three omissions and reaches $-17.1\%$ with four outcomes (Appendix~\ref{app:design}).
+
+\FloatBarrier
+\subsection{Employment, age composition, and output per worker}\label{sec:age}
+
+A larger share of children can lower the employment-to-population ratio even if employment at each age is unchanged. Spain's baby boom continued into the early 1970s \citep[p.~20]{harrison_1995}. After 1974 Spain went from net emigration to net immigration \citep[p.~43]{oecd_1986}. To quantify the contribution of age composition, let $s$ be the UN share of the population aged 15--64 and multiply it by PWT population to obtain $W=P s$. Then
+\[
+ \log(L/P)=\log(L/W)+\log(s).
+\]
+Applying the baseline weights and pre-1976 centering to both terms preserves the employment counterfactual in Table~\ref{tab:main}.
+
+In 1976--1985 the working-age share accounts for $-2.23$ log points, or about one-seventh of the $-15.76$ log point gap in $L/P$. Fewer persons engaged per working-age resident account for the remaining $-13.53$ log points. The baseline 95\% conformal interval for this $L/W$ gap includes zero ($[-28.9,1.8]$ log points, Table~\ref{tab:age_fit}). In 1986--1995 the two contributions are $+0.17$ and $-15.40$ log points, respectively.
+
+The working-age share gap was already $-2.23$ log points in 1975. The change in the $L/W$ gap from $+1.29$ to $-13.53$ log points thus accounts for almost all the widening of the $L/P$ gap from $-0.95$ to $-15.76$. This comparison uses point estimates. The intervals concern decade averages.
+
+When we match $L/W$ and $s$ in place of $L/P$, age composition accounts for 12\% of the average log employment gap in 1976--1985 and 10\% of its widening since 1975. The estimated GDP per capita gap changes from $-8.1\%$ to $-2.3\%$ and the GDP per worker gap from $+7.5\%$ to $+17.8\%$. Much of the difference between the fits was already present in 1975 (Appendix~\ref{app:age}).
+
+We next examine unemployment and participation using the OECD series on total employment $E$, the total labor force $F$, and the population aged 15--64, $W^*$ \citep[Part~I]{oecd_lfs_1999}. The OECD adjusted Spain's pre-1976 figures for the change in minimum labor force age \citep[p.~241]{oecd_lfs_1999}. We write
+\[
+ \log(E/W^*)=\log(E/F)+\log(F/W^*).
+\]
+For each ratio we compare the change from 1975 to the 1976--1985 mean in Spain with the corresponding changes in France, Japan, and Italy, using the common weights in Table~\ref{tab:weights}. The pre-1976 means cancel when we take changes.
+
+The gap in employment per working-age resident falls by 12.84 log points in the OECD data, compared with 14.82 in our baseline. The fall in the fraction of the labor force employed accounts for 6.43 log points and the fall in the labor force per working-age resident for 6.41.\footnote{Definitions vary across countries \citep[pp.~vii--viii]{oecd_lfs_1999}. Employment and unemployment counts do not always sum to the labor force, particularly in France. With $U$ denoting reported unemployment, substituting $1-U/F$ for $E/F$ gives a decline of 6.69 log points.} Since $F$ includes people outside ages 15--64, $F/W^*$ differs from the participation rate of this age group. The \citet[p.~43]{oecd_1986} reports particularly large participation declines among people aged 15--19 and those aged 55 and over \citep[see also][]{bb_1990,bjp_1999}.
+
+During the transition, workers gained the right to form independent trade unions and the average severance payment awarded by labor courts rose substantially \citep[pp.~124--125]{cardenas_2023}. We treat the 1984 liberalization of fixed-term contracts as a subsequent policy change. It could affect the later comparison, although by 1983 Spain's employment-to-population ratio was already 7.6 percentage points below its synthetic counterpart, compared with 0.4 percentage points in 1975.
+
+If less productive workers were more likely to lose their jobs, average output per worker could rise even if no worker became more productive. Changes in hours worked, sectoral composition, and capital per worker could also affect this average. We do not study total factor productivity as a separate outcome. Given output, capital, employment, and the factor elasticities, the Cobb--Douglas model determines it as a residual. This residual can reflect changes in hours per worker and in the composition of the workforce as well as technological change.
+
+\section{Conclusion}\label{conclusion}
+
+We use a single synthetic Spain to decompose the GDP per capita gap after Franco's death. In our baseline specification, Spain's employment-to-population ratio was 14.6\% below its synthetic counterpart in 1976--1985. The approximate 95\% prediction interval puts the shortfall between 5.5\% and 19.9\%. The estimated GDP per worker gap ($+7.5\%$) partly offsets the shortfall, leaving a GDP per capita gap of $-8.1\%$. Both GDP prediction intervals include zero.
+
+Spain's smaller working-age population share accounts for about one-seventh of the average log employment gap in 1976--1985 but almost none of its widening since 1975. The OECD data suggest that higher unemployment and lower labor force participation contributed in roughly equal measure to the widening gap in employment per working-age resident. During Spain's first decade of EC membership (1986--1995), the estimated employment shortfall remains similar in magnitude at 14.1\%, although its prediction interval includes zero.
+
+Delayed adjustment to the oil shocks, slower convergence, and anticipation of EC membership could all have contributed to the shortfall. We cannot isolate the contribution of democratization.
+
+\section*{Funding}
+
+The authors received no external funding for this research.
+
+\section*{Conflicts of interest}
+
+The authors declare that they have no conflict of interest.
+
+\section*{Data availability}
+
+We use \href{https://doi.org/10.34894/FABVLR}{Penn World Table 11.0} and the Estimates sheet of table POP/F06-1 (both sexes) in the \href{https://population.un.org/wpp/downloads}{United Nations World Population Prospects 2024}. The additional labor market series come from \citet{delafuente_2015} and the \citet[Part~I]{oecd_lfs_1999}. The complete replication package includes the data extracts and code for all exhibits, simulations, and sensitivity checks. It is available at\newline\url{https://github.com/ikorolev89/spain-transition-replication}.
+
+\section*{Use of artificial intelligence}
+
+We used OpenAI Codex for editing, coding, and data checks, and Anthropic Claude for feedback on a draft. The authors take responsibility for the analysis, interpretation, and final text.
+
+{\setlength{\bibsep}{2pt}\bibliography{references}}
+
+\clearpage
+\appendix
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+\section{Donors, Training Period, and Matching Objective}\label{app:design}
+
+\subsection{Donor eligibility and weights}
+
+The 23 baseline donors are Australia, Austria, Belgium, Canada, Denmark, Finland, France, Germany, Iceland, Ireland, Italy, Japan, Luxembourg, Mexico, the Netherlands, New Zealand, Norway, the Republic of Korea, Sweden, Switzerland, Türkiye, the United Kingdom, and the United States. Table~\ref{tab:weights} lists the donors with positive weights.
+
+We impose nonnegative weights summing to one and fit an unrestricted intercept for each independent outcome. For the fits with prediction intervals we use the simplex option in \texttt{scpi} 4.0.1 with CLARABEL absolute gap, relative gap, and feasibility tolerances of $10^{-12}$ for point estimation. We also solve the demeaned problem directly with OSQP for the country assignments, donor additions and omissions, and comparison of objectives. We use absolute and relative tolerances of $10^{-10}$ and polishing. The two solvers agree on the pooled decade gaps to within $10^{-7}$ in logs.
+
+The expanded pool comprises countries from Western Europe, Latin America, and East Asia with complete data. Relative to the baseline it removes Australia, Canada, New Zealand, Türkiye, and the United States and adds Argentina, Bolivia, Brazil, Chile, China, Colombia, Costa Rica, the Dominican Republic, Ecuador, Guatemala, Jamaica, Malta, Paraguay, Peru, Taiwan, Trinidad and Tobago, and Uruguay. The 35-country pool excludes Greece and Portugal because of their own transitions and Venezuela because of its oil dependence. To assess the exclusion of transition countries, we also admit Greece and Portugal, one at a time, to the baseline pool.
+
+Omitting France, Japan, or Italy one at a time and refitting gives 1976--1985 gaps ranging from $-9.7\%$ to $-6.1\%$ for GDP per capita, $+7.6\%$ to $+13.0\%$ for GDP per worker, and $-16.9\%$ to $-14.5\%$ for the employment-to-population ratio. Omitting Japan gives the largest GDP per worker gap and the largest employment shortfall. In 1986--1995 the employment gap ranges from $-20.0\%$ to $-13.4\%$.
+
+\subsection{Donor pools, start dates, and matching criteria}\label{app:pools}
+
+The estimated employment shortfall in 1976--1985 rises from 14.6\% with 23 donors to 15.2\% with 35 (Table~\ref{tab:checks}). Both methods in Appendix~\ref{app:inference} exclude zero for each pool, although the conformal interval for the expanded pool barely does so ($[-27.8,-0.4]\%$). In 1986--1995, both baseline intervals include zero. With 35 donors, the \texttt{scpi} interval excludes zero but the conformal interval ($[-34.5,7.7]\%$) includes it.
+
+Starting in 1960 omits the years through the Stabilization Plan. With the same OECD donors and weights reestimated over 1960--1975, the \texttt{scpi} interval for employment excludes zero in both decades.
+
+We also predict 1971--1975 one year at a time, refitting through each preceding year. With a 1955 start, all three out-of-sample RMSEs rise relative to the fixed fit through 1970 (Table~\ref{tab:holdout}), from 1.88 to 2.13 log points for GDP per capita, 1.99 to 2.44 for GDP per worker, and 0.95 to 0.98 for the employment-to-population ratio. Refitting reduces the absolute employment error in 1972--1974, but the larger error in 1975 more than offsets these gains. In 1975 the gap was $-1.45$ log points ($-0.57$ percentage points) with the fit through 1974 and $-0.66$ log points ($-0.26$ percentage points) with the fit through 1970. Starting in 1960 gives one-year-ahead RMSEs of 2.46, 2.88, and 1.23 log points, respectively.
+
+Matching the two components of GDP per capita gives a first-decade employment gap of $-14.5\%$. Matching only the GDP measures gives $-15.3\%$ with a much wider interval that includes zero. All three pairwise fits preserve the identity. Their employment intervals include zero in the second decade.
+
+An alternative objective squares the average standardized discrepancy each year, allowing errors of opposite signs to cancel. In the baseline pool this lowers the in-sample RMSE of the averaged index from 0.124 to 0.085 but raises the joint in-sample RMSE, the square root of the loss in equation~\eqref{eq:multi_scm}, from 0.168 to 0.550. The corresponding joint RMSEs for the expanded pool are 0.166 and 0.545. Appendix~\ref{app:placebos} reconciles these figures with the normalization used for country placebos.
+
+\begin{widetable}
+\caption{Gaps between geometric means under common weights (\%)}\label{tab:checks}
+\input{../output/aes_revision/design_checks.tex}
+\par\smallskip\begin{minipage}{\textwidth}
+The baseline matches all three outcomes using 23 OECD donors in 1955--1975. Pairwise fits derive the third outcome from $Y/P=(Y/L)(L/P)$. Brackets give approximate 95\% marginal \texttt{scpi} prediction intervals (Appendix~\ref{app:scpi}). The range is the largest minus the smallest estimate in percentage points, calculated before rounding.
+\end{minipage}
+\end{widetable}
+
+\subsection{Predicting Spain's outcomes in 1971--1975}\label{app:holdout}
+
+In the five held-out years, common weights predict both GDP measures more closely for every donor pool and start date (Table~\ref{tab:holdout}). They also predict employment more closely in three of four comparisons. With 35 donors and a 1960 start, separate weights lower the out-of-sample RMSE for employment from 1.19 to 0.68 log points (0.47 to 0.27 percentage points in levels). This gain also lowers the joint RMSE. With the OECD donors, both start dates give nearly identical joint RMSEs under common weights.
+
+\begin{table}[!htb]
+\centering
+\caption{Out-of-sample RMSEs for Spain, 1971--1975}\label{tab:holdout}
+\input{../output/aes_revision/pool_start_holdout.tex}
+\par\smallskip\begin{minipage}{0.96\textwidth}
+All weights, intercepts, and fitting scales use observations from the indicated start through 1970. Each fit predicts all five years using observed donor paths. For each outcome, we multiply the RMSE in logs by 100 to express it in log points. Employment is the employment-to-population ratio. To compute the joint RMSE, we divide each of the 15 log gaps by a common outcome-specific scale before averaging the squared errors and taking the square root. For each outcome we compute this scale as the sample standard deviation of the 1960--1970 log observations for the 18 donors in both pools, after subtracting each donor's mean over those years.
+\end{minipage}
+\end{table}
+
+\FloatBarrier
+\subsection{Matching the age composition of the population}\label{app:age}
+
+We examine how the decomposition in Section~\ref{sec:age} changes when we reestimate the donor weights by matching all four terms in
+\[
+  \log(Y/P)=\log(Y/L)+\log(L/W)+\log(s).
+\]
+We keep the same 23 donors and replace the term for $L/P$ in equation~\eqref{eq:multi_scm} with separate terms for $L/W$ and $s$. We average the four squared standardized discrepancies and recover synthetic $L/P$ by multiplying the synthetic series for $L/W$ and $s$.
+
+In each year of the 1971--1975 holdout, the baseline overpredicts $s$ and underpredicts $L/W$. The errors largely offset each other. Matching the components directly improves both predictions but reduces the out-of-sample RMSE for $L/P$ only from 0.95 to 0.89 log points (Table~\ref{tab:age_fit}). The RMSEs for GDP per capita and GDP per worker rise from 1.88 to 10.45 and from 1.99 to 9.83, respectively. We retain the three-outcome baseline because it predicts both GDP measures much more closely with little loss of accuracy for $L/P$.
+
+The two estimates of the average working-age share gap in 1976--1985 are nearly identical\ifshowagefigure{} (Figure~\ref{fig:age_fit})\fi. In 1975, however, the gap is $-0.58$ log points with four outcomes and $-2.23$ in the baseline. With four outcomes, the age gap thus accounts for 1.71 of the 17.31 log points by which the employment gap widens.
+
+The four-outcome fit gives 1975 gaps of $+9.52$ log points for GDP per capita and $+10.94$ for GDP per worker, compared with $+2.52$ and $+3.46$ in the baseline. From 1975 to the 1976--1985 mean, the GDP per capita gap falls by 11.85 log points with four outcomes and 11.00 with three. The GDP per worker gap rises by 5.47 and 3.81 log points, respectively. The estimated employment shortfall increases from 14.6\% to 17.1\% in 1976--1985 and from 14.1\% to 18.3\% in 1986--1995 when we match four outcomes (Appendix~\ref{app:inference}).
+
+\begin{widetable}
+\caption{Out-of-sample RMSEs and gaps by number of outcomes matched (log points)}\label{tab:age_fit}
+\input{../output/aes_revision/four_outcome/comparison.tex}
+\par\smallskip\begin{minipage}{\textwidth}
+Both fits match the two GDP measures. The three-outcome fit also matches $L/P$ and the four-outcome fit matches $L/W$ and $s$. Employment $L$ covers all ages. We fit through 1970 for the 1971--1975 out-of-sample RMSEs and through 1975 for the log gaps. Brackets give marginal 95\% country-level conformal prediction intervals (Appendix~\ref{app:conformal}). We use this method for both fits because it also covers $L/W$ and $s$ when we do not match them directly.
+\end{minipage}
+\end{widetable}
+
+\ifshowagefigure
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{../output/aes_revision/four_outcome/annual_gaps.pdf}
+\caption{Annual gaps in log points with and without matching age composition}\label{fig:age_fit}
+\begin{minipage}{\textwidth}
+Shading marks the 1955--1975 estimation period. Dots mark 1975. Vertical scales differ across panels.
+\end{minipage}
+\end{figure}
+\fi
+
+\FloatBarrier
+\section{Prediction Intervals}\label{app:inference}
+
+\subsection{Intervals from the common and single-outcome fits}\label{app:scpi}
+
+We follow \citet{cft_2021} and \citet[Sections~4.1--4.2]{cfpt_staggered}. We use the constrained optimization in \texttt{scpi} and supply our own covariance estimate and future-error bound to allow for dependence across outcomes and years. The baseline fit uses $y_e$ and $y_{pw}$ as coordinates, each with an intercept. The weighting matrix implements all three terms of equation~\eqref{eq:loss}. We add the two prediction vectors for GDP per capita and average each outcome's vectors over the relevant years for a decade. Thus we bound coefficient error for the mean directly, retaining the covariance between the components. For the four-outcome \texttt{scpi} intervals we use the logs of $Y/L$, $L/W$, and $s$, each with an intercept. The sum of their discrepancies enters the loss as the GDP per capita discrepancy, scaled by $s_{pc}$. We add the last two prediction vectors to obtain the vector for $L/P$. Each single-outcome interval uses its own weights and residuals.
+
+Let $Z$ denote the stacked design including intercepts, $V$ its loss matrix, $r$ the fitted residuals after the package's constant mean adjustment, and $n$ the number of stacked rows. Our estimate of the covariance of the normalized score is
+\[
+ n^{-2} Z' V\widehat\Omega V Z,\qquad
+ \widehat\Omega_{ij}=\frac{T_0}{T_0-d}r_i r_j
+ \max\{1-|t_i-t_j|/3,0\}.
+\]
+Here $t_i$ indexes the year of row $i$ and $d$ counts active weights less one plus the fitted intercepts. This keeps all within-year cross-products and gives lags one and two Bartlett weights of $2/3$ and $1/3$. We assume short-range dependence and a conditional Gaussian approximation for the score. For the empirical intervals we use 4,000 Gaussian draws (seed 20261116) and take the 0.0125 quantile of the simulated lower extrema and the 0.9875 quantile of the upper extrema as bounds $\ell$ and $u$ for the coefficient contribution to the prediction error.
+
+We vary the maximum lag in the Bartlett kernel, retaining the within-year covariance in each case. For the pooled employment gap in 1976--1985, the prediction interval is $[-19.4,-6.1]\%$ at lag zero, $[-19.9,-5.5]\%$ at the baseline lag of two, and $[-19.9,-5.3]\%$ at lag four.
+
+For the remaining future error $\varepsilon_{kt}$, conditional on the design $\mathcal D$, we assume mean zero and a common sub-Gaussian bound with parameter $\sigma_k$. For any dependence across the ten years, convexity gives
+\[
+ E[e^{\lambda\bar\varepsilon_{kW}}\mid\mathcal D]
+ \leq |W|^{-1}\sum_{t\in W} E[e^{\lambda\varepsilon_{kt}}\mid\mathcal D]
+ \leq e^{\lambda^2\sigma_k^2/2}
+ \quad\text{for all }\lambda\in\mathbb R.
+\]
+We retain the annual scale for the mean. We proxy $\sigma_k$ by $\widehat\sigma_k=(\sum_{t\leq1975} g_{kt}^2/(T_0-a))^{1/2}$, where the sum covers the training years and $a$ counts weights above $10^{-6}$. We assume that the adjusted in-sample RMSE is large enough to serve as $\sigma_k$ in the sub-Gaussian \emph{tail} bound. This assumption is stronger than bounding the variance of future errors by $\widehat\sigma_k^2$.
+
+We allocate 0.025 error probability to each source of uncertainty. With $H_k=\widehat\sigma_k\sqrt{2\log(2/0.025)}$, the union bound gives the nominal interval $[\bar g_{kW}-u-H_k,\bar g_{kW}-\ell+H_k]$. The annual calculation uses that year's gap and prediction vector. We convert a log endpoint $x$ to $100[\exp(x)-1]$ percent, or to $100(L_t/P_t)[1-\exp(-x)]$ percentage points for employment in Figure~\ref{fig:gaps}. With only 21 years of training data in the baseline, the fitted residuals may understate the scale of future errors, and we estimate the score covariance imprecisely.
+
+We examine coverage for the 1976--1985 employment gap by simulating Spain's outcomes around the fitted common-weight paths with no treatment effect. We fix the donor paths and generate Gaussian AR(1) errors for $y_{pw}$ and $y_e$, adding them to obtain the error for $y_{pc}$. We estimate the two autoregressive coefficients (0.72 and 0.31) and the contemporaneous covariance matrix from the 1955--1975 residuals. In a second design we set both coefficients to 0.85 and keep the stationary covariance matrix fixed. For each design we refit the weights in 200 replications and use 1,000 draws per interval.
+
+The pooled employment interval contains zero in all 200 replications in each design (95\% Wilson interval for the coverage probability, 98.1--100\%). Both designs impose stability of the fitted relationship. When we lower the untreated log employment-to-population ratio and hence log GDP per capita by 0.05 in every post-1975 year of the first design, coverage falls to 171 out of 200, or 85.5\% (80.0--89.7\%). Coverage also varies by target. In the two stationary designs the single-outcome interval for GDP per capita in 1986 covers zero in 178 and 166 replications (89\% and 83\%), respectively. These rates depend on the specified error processes and cannot establish coverage for Spain.
+
+How large would an error in our projection have to be to change the conclusion for employment? Holding the coefficient bounds fixed, a persistent mean error $b$ in the untreated log outcome shifts both gap endpoints by $-b$. A path 5.65 log points below our projection would bring the 1976--1985 upper endpoint to zero. This is about six times the out-of-sample RMSE of 0.95 log points for employment in 1971--1975. Alternatively, the sub-Gaussian scale would have to rise from 0.79 to 2.70 log points, a factor of 3.4. The five held-out years provide a comparison of magnitudes. They cannot rule out a persistent change in the relationship with the donors.
+
+If we retain mean zero and use $\widehat\sigma_k^2$ only as a bound on each future variance, it also bounds the variance of the mean by Cauchy--Schwarz. Chebyshev's inequality with $H_k=\widehat\sigma_k/\sqrt{0.025}$ gives employment intervals of $[-22.0,-2.9]\%$ and $[-22.5,3.4]\%$ in the two decades. This calculation still relies on the training data to bound future variation.
+
+\subsection{Country-level conformal comparison}\label{app:conformal}
+
+Following \citet{lx_2026}, we hold out each of 24 countries in turn and refit the pooled rule, recalculating pre-period means, scales, and weights. Consider one outcome and one decade. Let $h$ be Spain's mean observed log gap, $r_i$ the corresponding gap for held-out donor $i$, and $w_{i1}$ the weight that its synthetic control puts on Spain. A candidate gap $c$ implies that Spain's untreated mean log outcome equals its observed mean minus $c$. Its imputation therefore changes the held-out donor residual to $r_i+w_{i1}c$.
+
+We retain candidate gaps $c$ in the full conformal interval when
+\[
+ \frac{1+\sum_{i\ne 1}\mathbf{1}\{|r_i+w_{i1}c|\geq |h-c|\}}{24}>0.05.
+\]
+This inverts a two-sided comparison of absolute mean errors and allows Spain to enter the donor fits. With the expanded pool we replace 24 by 36 and use all 35 donors. The rank argument requires exchangeability of the relevant untreated prediction errors under this symmetric procedure and absence of spillovers. Countries with different trend volatility or exposure to shocks may violate exchangeability. In the baseline, ranks move in steps of $1/24$.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{Baseline gaps between geometric means and 95\% prediction intervals (\%)}\label{tab:conformal}
+\input{../output/aes_revision/inference_check.tex}
+\par\smallskip\begin{minipage}{\textwidth}
+Brackets give marginal prediction intervals for each outcome and decade. SCPI uses the year-level covariance and future-error bound in Appendix~\ref{app:scpi}. The conformal intervals compare the same gaps across 24 country assignments.
+\end{minipage}
+\end{table}
+
+For employment, both methods exclude zero in 1976--1985 and include it in 1986--1995 (Table~\ref{tab:conformal}). The two-sided rank probabilities for zero are $1/24$ and $2/24$, respectively. For both GDP measures, the country-level intervals are wider than the corresponding SCPI intervals and include zero.
+
+When we match four outcomes (Appendix~\ref{app:age}), the SCPI intervals for $L/P$ are $[-24.5,-5.1]\%$ and $[-26.7,-0.9]\%$ in the two decades. The conformal intervals are $[-26.9,-5.9]\%$ and $[-32.4,-1.4]\%$. Both methods also give intervals below zero for $L/W$ in both decades. The intervals for the working-age share and the two GDP measures include zero.
+
+\FloatBarrier
+\section{Signed Gaps and Post/Pre-MSPE Comparisons}\label{app:placebos}
+
+For each of 24 assignments, we fit the pooled rule through 1975 using the other 23 countries as donors. Table~\ref{tab:placebos} ranks signed mean gaps in one tail. The post/pre-MSPE ratios measure deterioration in fit in either direction \citep{adh_2010}.
+
+\begin{table}[!htb]
+\centering\setlength{\tabcolsep}{2pt}
+\caption{Spain's position among 24 country assignments}\label{tab:placebos}
+\input{../output/aes_revision/placebo_ranks.tex}
+\par\smallskip\begin{minipage}{\textwidth}
+Signed ranks run from lowest to highest for GDP per capita and employment and from highest to lowest for GDP per worker. Ratio ranks run from highest to lowest. Every ratio uses 1955--1975 in the denominator.
+\end{minipage}
+\end{table}
+
+Spain enters the donor pool for each placebo country. A positive weight on Spain transmits Spain-specific shocks to that country's synthetic outcome. Excluding Spain leaves 22 donors per placebo and both employment ranks unchanged. In each decade Spain has the most negative mean gap and ranks second by the MSPE ratio. In the later decade one positive mean gap exceeds Spain's shortfall in absolute value, so the two-sided conformal interval includes zero.
+
+For comparison with the fitting criterion, we compute the joint pre-treatment MSPE under two normalizations. In each case we average squared standardized gaps over the three outcomes and 21 training years. The first normalization uses the standard deviation $s_k^P$ of pre-1976 log \emph{levels} pooled across Spain and all donors, with divisor $(J+1)T_0-1$. We hold this scale fixed across country assignments. The second uses the fitting scales $s_k$ from equation~\eqref{eq:multi_scm}.
+
+Using $s_k^P$, Spain's joint in-sample MSPE is 0.003226 (RMSE 0.0568) in the baseline pool and 0.001439 (RMSE 0.0379) in the expanded pool. Using $s_k$ for the same residuals gives MSPEs of 0.0281 and 0.0277 (RMSEs 0.1676 and 0.1663). The first scale includes differences in mean log levels across countries. The second uses only variation around each donor's pre-period mean.
+
+\end{document}

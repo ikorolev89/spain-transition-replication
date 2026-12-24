@@ -1,0 +1,21 @@
+PASS 150 annual and 54 decade targets for the main fits and design checks. No failed extrema. Both 2,000-draw halves agree on zero for each decade target.
+PASS Eight OECD weight vectors satisfy the simplex. Reported future scales use each fit's active donor count.
+PASS Both solvers agree in all 24 donor pool comparisons. Employment and GDP interval signs and conformal ranks match the text.
+PASS Common gaps add in every year. Separate discrepancies, geometric and arithmetic comparisons and the old endpoint agree.
+PASS Baseline scales, penalty ratios with and without GDP per capita and changes in all three gaps from 1975 match Sections 3.2 and 4.2.
+PASS The three 1975 declines and all eight survey-minus-PWT growth comparisons for 1976-1979 agree with Section 4.2.
+PASS Both Spanish survey growth series and the permanent step sensitivity use the fixed baseline path.
+PASS Survey growth substitutions preserve the counterfactual bounds and reproduce the intervals and projection error thresholds.
+PASS The first-decade ranges for all three donor omissions agree with Appendix A.1.
+PASS Demographic identity, annual shares and the change from 1975 reproduce the age decomposition.
+PASS The OECD labor force split since 1975 and the comparison using reported unemployment reproduce Section 4.3.
+PASS Table A.3 and Figure A.1 inputs satisfy both accounting identities. Recomputed RMSEs, age contributions and interval comparisons agree.
+PASS Bias shifts and Chebyshev half-widths reproduce Appendix B.1 without altering coefficient uncertainty.
+PASS Table C.1 reports three outcome rows. The joint diagnostic remains in placebo_decades.csv.
+PASS Both normalizations, ranks with and without Spain, and all eight holdout specifications agree with the paper.
+PASS Annual signed errors reproduce the out-of-sample RMSEs for fixed and rolling fits and the 1975 employment shortfalls in Appendix A.2.
+PASS The 1985 employment levels reproduce both gaps before rounding.
+PASS All six ranges in Table A.1 reproduce the spread across eight specifications before rounding.
+PASS All 92 printed interval pairs in Tables 2, A.1, A.3 and B.1 agree with the underlying results.
+PASS All seven tables, four figures and annual plotting series are present. Figure 3 bands begin in 1976.
+These checks concern reproduction and numerical consistency. They do not establish statistical coverage.

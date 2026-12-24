@@ -1,0 +1,18 @@
+1976-1985, 200 pairs, 1000 inner draws, HAC(2), 1955-1975 fitting period
+DGP seed = 760000 + rep. SCPI seed = 920001 + 10 * rep.
+Empirical lag sensitivity uses 4000 draws and seed 20261116.
+R version 4.6.1 (2026-06-24)
+aarch64-apple-darwin23
+RNG Mersenne-Twister, Inversion, Rejection
+scpi 4.0.1
+osqp 1.0.0
+Matrix 1.7.5
+ECOSolveR 0.6.2
+CVXR 1.9.3
+clarabel 0.11.3
+readxl 1.5.0
+MD5 code/aes_headline.R c73a58ec5bf13629be491da2eb0f54d1
+MD5 code/scpi_oecd_validate.R 19f4cd0dd708da948ccbaea785c3f4df
+MD5 code/scpi_validation_helpers.R 30c851a21b7e062933aeec4778c731bd
+MD5 code/scpi_oecd_helpers.R d94bb2aa74fb63ca646650506aa5dae6
+MD5 data/pwt110.xlsx 9b472a6bbecddeece07c51d4e2fce352

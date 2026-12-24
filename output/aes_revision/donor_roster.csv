@@ -1,0 +1,107 @@
+"pool","code","country","weight"
+"oecd","AUS","Australia",7.46405678937952e-23
+"oecd","AUT","Austria",0
+"oecd","BEL","Belgium",2.28638309901063e-23
+"oecd","CAN","Canada",4.2488935452849e-22
+"oecd","CHE","Switzerland",2.50909756259126e-23
+"oecd","DEU","Germany",0
+"oecd","DNK","Denmark",0
+"oecd","FIN","Finland",2.11832017229918e-22
+"oecd","FRA","France",0.496399321633032
+"oecd","GBR","United Kingdom",2.07752674413185e-23
+"oecd","IRL","Ireland",1.28720796819246e-22
+"oecd","ISL","Iceland",1.91034570996128e-22
+"oecd","ITA","Italy",0.205282497590386
+"oecd","JPN","Japan",0.298318180776582
+"oecd","KOR","Republic of Korea",1.11534431756165e-22
+"oecd","LUX","Luxembourg",5.25635043901197e-22
+"oecd","MEX","Mexico",4.74253423590778e-22
+"oecd","NLD","Netherlands",1.31807322677833e-22
+"oecd","NOR","Norway",2.38537922261536e-22
+"oecd","NZL","New Zealand",2.64192538421785e-22
+"oecd","SWE","Sweden",0
+"oecd","TUR","Türkiye",3.09594634616785e-23
+"oecd","USA","United States",2.64450966384628e-22
+"regional_complete_plus_east_asia","ARG","Argentina",0
+"regional_complete_plus_east_asia","AUT","Austria",0
+"regional_complete_plus_east_asia","BEL","Belgium",0
+"regional_complete_plus_east_asia","BOL","Bolivia (Plurinational State of)",0.0541939303922025
+"regional_complete_plus_east_asia","BRA","Brazil",0
+"regional_complete_plus_east_asia","CHE","Switzerland",0
+"regional_complete_plus_east_asia","CHL","Chile",0
+"regional_complete_plus_east_asia","CHN","China",1.47392901005157e-22
+"regional_complete_plus_east_asia","COL","Colombia",6.2888011396972e-23
+"regional_complete_plus_east_asia","CRI","Costa Rica",0
+"regional_complete_plus_east_asia","DEU","Germany",0
+"regional_complete_plus_east_asia","DNK","Denmark",0
+"regional_complete_plus_east_asia","DOM","Dominican Republic",0
+"regional_complete_plus_east_asia","ECU","Ecuador",0
+"regional_complete_plus_east_asia","FIN","Finland",0
+"regional_complete_plus_east_asia","FRA","France",0.327778174368067
+"regional_complete_plus_east_asia","GBR","United Kingdom",0
+"regional_complete_plus_east_asia","GTM","Guatemala",6.53194720025512e-23
+"regional_complete_plus_east_asia","IRL","Ireland",0
+"regional_complete_plus_east_asia","ISL","Iceland",1.14597561418488e-22
+"regional_complete_plus_east_asia","ITA","Italy",0.231338407177545
+"regional_complete_plus_east_asia","JAM","Jamaica",0
+"regional_complete_plus_east_asia","JPN","Japan",0.307765246583704
+"regional_complete_plus_east_asia","KOR","Republic of Korea",0
+"regional_complete_plus_east_asia","LUX","Luxembourg",0
+"regional_complete_plus_east_asia","MEX","Mexico",9.79323172395594e-23
+"regional_complete_plus_east_asia","MLT","Malta",5.42289718682203e-23
+"regional_complete_plus_east_asia","NLD","Netherlands",0
+"regional_complete_plus_east_asia","NOR","Norway",0
+"regional_complete_plus_east_asia","PER","Peru",0
+"regional_complete_plus_east_asia","PRY","Paraguay",0
+"regional_complete_plus_east_asia","SWE","Sweden",0
+"regional_complete_plus_east_asia","TTO","Trinidad and Tobago",4.55704352415191e-22
+"regional_complete_plus_east_asia","TWN","Taiwan",0.0789242414784824
+"regional_complete_plus_east_asia","URY","Uruguay",0
+"oecd_plus_greece","AUS","Australia",2.20043101765805e-23
+"oecd_plus_greece","AUT","Austria",0
+"oecd_plus_greece","BEL","Belgium",3.03376813868169e-23
+"oecd_plus_greece","CAN","Canada",1.5548664059424e-22
+"oecd_plus_greece","CHE","Switzerland",6.78532402670476e-23
+"oecd_plus_greece","DEU","Germany",1.17630742682989e-22
+"oecd_plus_greece","DNK","Denmark",1.03877169608044e-22
+"oecd_plus_greece","FIN","Finland",0
+"oecd_plus_greece","FRA","France",0.523359000862731
+"oecd_plus_greece","GBR","United Kingdom",9.29786042306611e-23
+"oecd_plus_greece","GRC","Greece",0.18033132821049
+"oecd_plus_greece","IRL","Ireland",1.03629731757343e-22
+"oecd_plus_greece","ISL","Iceland",0.019834663994659
+"oecd_plus_greece","ITA","Italy",0
+"oecd_plus_greece","JPN","Japan",0.27647500693212
+"oecd_plus_greece","KOR","Republic of Korea",0
+"oecd_plus_greece","LUX","Luxembourg",0
+"oecd_plus_greece","MEX","Mexico",6.39638689029659e-23
+"oecd_plus_greece","NLD","Netherlands",2.27399821257437e-23
+"oecd_plus_greece","NOR","Norway",9.25770937318174e-23
+"oecd_plus_greece","NZL","New Zealand",2.19559751521047e-22
+"oecd_plus_greece","SWE","Sweden",4.75493992748458e-23
+"oecd_plus_greece","TUR","Türkiye",2.09110637783836e-23
+"oecd_plus_greece","USA","United States",1.04260948437609e-23
+"oecd_plus_portugal","AUS","Australia",0
+"oecd_plus_portugal","AUT","Austria",0
+"oecd_plus_portugal","BEL","Belgium",0
+"oecd_plus_portugal","CAN","Canada",1.18429373178959e-22
+"oecd_plus_portugal","CHE","Switzerland",0
+"oecd_plus_portugal","DEU","Germany",0
+"oecd_plus_portugal","DNK","Denmark",0
+"oecd_plus_portugal","FIN","Finland",8.85607570075947e-24
+"oecd_plus_portugal","FRA","France",0.415912649485838
+"oecd_plus_portugal","GBR","United Kingdom",0
+"oecd_plus_portugal","IRL","Ireland",0
+"oecd_plus_portugal","ISL","Iceland",6.71734786936945e-23
+"oecd_plus_portugal","ITA","Italy",0.256830560097063
+"oecd_plus_portugal","JPN","Japan",0.262859081683686
+"oecd_plus_portugal","KOR","Republic of Korea",5.1682130830194e-23
+"oecd_plus_portugal","LUX","Luxembourg",1.56398616651736e-22
+"oecd_plus_portugal","MEX","Mexico",4.04074762549856e-22
+"oecd_plus_portugal","NLD","Netherlands",0
+"oecd_plus_portugal","NOR","Norway",0
+"oecd_plus_portugal","NZL","New Zealand",2.12718632943045e-22
+"oecd_plus_portugal","PRT","Portugal",0.0643977087334136
+"oecd_plus_portugal","SWE","Sweden",0
+"oecd_plus_portugal","TUR","Türkiye",0
+"oecd_plus_portugal","USA","United States",7.51123647013334e-23
